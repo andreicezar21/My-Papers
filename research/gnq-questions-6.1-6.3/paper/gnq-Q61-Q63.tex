@@ -1,0 +1,286 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title[Questions 6.1 and 6.3 of Fernando--Kousik]{On two digit patterns for $g_{n,q}$:\\ answers to Questions 6.1 and 6.3 of Fernando and Kousik}
+\author{Andrei Cezar Dragomir}
+\date{24 November 2026}
+
+\begin{document}
+\begin{abstract}
+Let $q=2^s\ge 4$ and let $e=2k$ be even. Fernando and Kousik asked for which $(q,e)$ the polynomial $g_{n,q}$ permutes $\F_{q^e}$ when $n=(q-1)+(q-1)q^{k}+q^{e}$ (Question~6.1) and when $n=1+(q-1)q^{k}+(q-1)q^{e}$ (Question~6.3). We answer Question~6.1 completely: $g_{n,q}$ is a permutation polynomial exactly when $q=4$ and $4\mid e$, or when $e=4$ and $q\not\equiv 3\pmod 5$. For Question~6.3 we prove that $g_{n,q}$ is a permutation polynomial when $q=4$ and $4\mid e$, and that it is not one when $e\equiv 2\pmod 4$, when $q\ge 8$ and $e\ge 8$, or when $e=4$ and $q\equiv 3\pmod 5$. The single remaining family, $e=4$ with $q\not\equiv 3 \pmod 5$, $q\ge 16$, is reduced to an explicit map on a $2$-dimensional set and settled by explicit collisions for all $q\le 2^{32}$. The $e=4$ case of Question~6.1 is governed by the exponent map $z\mapsto z^{-(q+2)}$ on the group of $(q^2+1)$-st roots of unity.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+For a prime power $q$ and $n\ge 0$, $g_{n,q}\in\F_p[X]$ is defined by $\sum_{a\in\F_q}(X+a)^n=g_{n,q}(X^q-X)$. Throughout, $q=2^s\ge 4$, $e=2k$ is even, $F=\F_{q^e}$, $K=\F_{q^k}\subset F$, $\sigma(x)=x^q$,
+\[
+S_j=\sum_{i=0}^{j-1}\sigma^i,\qquad T=S_e=\Tr_{F/\F_q},\qquad \wp(x)=x^2+x,\qquad L(x)=\sum_{j=0}^{s-1}x^{2^j}.
+\]
+Note $q\equiv 3\pmod 5$ if and only if $s\equiv 3\pmod 4$.
+
+\begin{theorem}[Question 6.1]\label{thm:61}
+Let $n=(q-1)+(q-1)q^{k}+q^{e}$. Then $g_{n,q}$ is a permutation polynomial (PP) of $F$ if and only if either $q=4$ and $4\mid e$, or $e=4$ and $q\not\equiv 3\pmod 5$.
+\end{theorem}
+
+\begin{theorem}[Question 6.3]\label{thm:63}
+Let $n=1+(q-1)q^{k}+(q-1)q^{e}$.
+\begin{enumerate}
+\item If $q=4$ and $4\mid e$, then $g_{n,q}$ is a PP of $F$.
+\item $g_{n,q}$ is not a PP of $F$ if $e\equiv 2\pmod 4$, or if $q\ge 8$ and $e\ge 8$, or if $e=4$ and $q\equiv 3\pmod 5$.
+\item If $e=4$ and $q=2^s$ with $3\le s\le 32$, then $g_{n,q}$ is not a PP of $F$.
+\end{enumerate}
+\end{theorem}
+
+\begin{conjecture}
+For $e=4$ and every $q\ge 8$, the polynomial of Question~6.3 is not a PP of $\F_{q^4}$.
+\end{conjecture}
+
+Theorem~\ref{thm:63} therefore says that the polynomial of Question~6.3 is a PP exactly when $q=4$ and $4\mid e$, except possibly for $e=4$ and $q=2^s$ with $s\ge 33$, $s\not\equiv 3\pmod 4$. Part~(3) uses explicit collisions (Section~\ref{sec:comp}). The only analytic input anywhere is Weil's bound for additive character sums, used once (Proposition~\ref{prop:weil}).
+
+\section{Reduction to a map on a subspace}
+
+\subsection*{Simplified forms}
+Fernando and Kousik give, modulo $X^{q^e}-X$,
+\[
+g^{(6.1)}=S_1+S_k^{\,q^k}+S_eS_k^{\,q-1},\qquad g^{(6.3)}=S_{k+1}^{\,q^k}+S_e+S_e\bigl(S_k^{\,q^k}\bigr)^{q-1}.
+\]
+Put $u=S_k(x)$ and $T=T(x)$. Since $\sigma^{e}=1$ on $F$, we have $\sigma^k(u)=u+T$ and $\sigma^k(S_{k+1}(x))=x+u+T$. Hence, as functions on $F$,
+\begin{equation}\label{eq:forms}
+g_1(x)=x+u+T\bigl(1+u^{q-1}\bigr),\qquad g_3(x)=x+u+T\,(u+T)^{q-1}.
+\end{equation}
+We checked both against the defining recurrence $g_{n}=Xg_{n-q}+g_{n-q+1}$ for
+\[(q,e)\in\{(4,2),(4,4),(4,6),(8,2),(8,4),(16,2)\}.\] In both cases $g(x)=x+c(u)$ with
+\[
+c(u)=u+T(u)h(u),\qquad T(u):=u+\sigma^k(u),\qquad h_1(u)=1+u^{q-1},\quad h_3(u)=\sigma^k(u)^{q-1}.
+\]
+
+\begin{lemma}\label{lem:U}
+$U:=S_k(F)$ equals $\{u\in F:\ u+\sigma^k(u)\in\F_q\}$, and $|U|=q^{k+1}$.
+\end{lemma}
+\begin{proof}
+$T(S_k(x))=S_e(x)\in\F_q$, so $U\subseteq V:=\Tr_{F/K}^{-1}(\F_q)$, and $|V|=q^{k+1}$. If $S_k(x)=0$ then $(\sigma-1)S_k(x)=\sigma^k(x)-x=0$, so $x\in K$, where $S_k=\Tr_{K/\F_q}$. Thus $|\ker S_k|=q^{k-1}$ and $|U|=q^{k+1}=|V|$.
+\end{proof}
+
+\begin{lemma}[AGW-type reduction]\label{lem:agw}
+Let $\psi\colon U\to U$, $\psi(u)=u+S_k(c(u))=u+S_k(u)+T(u)\,S_k(h(u))$. Then $S_k\circ g=\psi\circ S_k$, and $g$ is a PP of $F$ if and only if $\psi$ is a bijection of $U$.
+\end{lemma}
+\begin{proof}
+$S_k$ is $\F_q$-linear and $T(u)\in\F_q$, which gives the identity. If $\psi$ is injective and $g(x)=g(y)$, then $\psi(S_kx)=\psi(S_ky)$, so $S_kx=S_ky$, so $c(S_kx)=c(S_ky)$ and $x=y$. If $g$ is bijective, $\psi\circ S_k=S_k\circ g$ maps onto $U$.
+\end{proof}
+
+Write $U_t=\{u\in U:T(u)=t\}$. Then $U_0=K$, and $U_t=tU_1$ for $t\neq 0$, where $U_1=\{v:\sigma^k(v)=v+1\}$.
+
+\begin{lemma}\label{lem:kodd}
+On $U_0=K$, $\psi(u)=u+\Tr_{K/\F_q}(u)$. If $k$ is odd, $\psi(u+1)=\psi(u)$, so neither $g_1$ nor $g_3$ is a PP. If $k$ is even, $\psi$ is an involution of $K$.
+\end{lemma}
+\begin{proof}
+For $u\in K$, $T(u)=0$ and $S_k(u)=\Tr_{K/\F_q}(u)$. Since $\Tr_{K/\F_q}(1)=k$, $\psi(u+1)=\psi(u)+1+k$, and for $k$ even $\psi(\psi(u))=u+(2+k)\Tr_{K/\F_q}(u)=u$.
+\end{proof}
+
+This proves the case $e\equiv 2\pmod 4$ of both theorems. \emph{From now on $k$ is even.}
+
+\subsection*{The slices $t\ne 0$}
+For $t\in\F_q^{*}$ and $v\in U_1$ we have $h_1(tv)=1+v^{q-1}$ and $h_3(tv)=(t(v+1))^{q-1}=(v+1)^{q-1}$, and $S_k(1)=k=0$. Hence
+\begin{equation}\label{eq:homog}
+\psi(tv)=t\,\Psi(v),\qquad \Psi_1(v)=v+S_k(v)+S_k(v^{q-1}),\quad \Psi_3(v)=v+S_k(v)+S_k\bigl((v+1)^{q-1}\bigr).
+\end{equation}
+Moreover $T(\Psi(v))=1+T(v)+T(h(v))$, and $T(v)=S_k(v)+S_k(v+1)=k=0$, $T(h_1(v))=T(h_3(v))=T(v^{q-1})$. So
+\[
+T(\Psi_1(v))=T(\Psi_3(v))=\lambda(v):=1+\Tr_{F/\F_q}\bigl(v^{q-1}\bigr).
+\]
+
+\begin{proposition}\label{prop:crit}
+Let $k$ be even. Then $g$ is a PP of $F$ if and only if
+\begin{enumerate}
+\item[(i)] $\lambda(v)\ne 0$ for all $v\in U_1$, and
+\item[(ii)] $\bar\Psi(v):=\Psi(v)/\lambda(v)$ is a bijection of $U_1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:kodd}, $\psi$ permutes $K$. If $\lambda(v)=0$ then $\psi(v)\in K=\psi(K)$ with $v\notin K$, so $\psi$ is not injective. If (i) holds, $\psi(tv)=t\lambda(v)\bar\Psi(v)$ with $\bar\Psi(v)\in U_1$. When $\bar\Psi$ is injective, $\psi(tv)=\psi(t'v')$ gives $t\lambda(v)=t'\lambda(v')$ (apply $T$) and then $\bar\Psi(v)=\bar\Psi(v')$, so $v=v'$ and $t=t'$. Conversely, if $\psi$ is bijective then every $w\in U_1$ equals some $\psi(tv)$; applying $T$ gives $t\lambda(v)=1$, so $w=\bar\Psi(v)$.
+\end{proof}
+
+\section{Coordinates on $U_1$}
+
+\begin{lemma}\label{lem:coords}
+Let $v\in U_1$ and $a=\wp(v)$. Then $a\in K$ and $\Tr_{K/\F_2}(a)=1$, and $v\mapsto a$ is a $2$-to-$1$ map from $U_1$ onto $A:=\{a\in K:\Tr_{K/\F_2}(a)=1\}$ with fibres $\{v,v+1\}$. Moreover $\sigma(v)=v+r$ with $r=L(a)\in K$, so $\sigma^i(v)=v+S_i(r)$, and
+\[
+v^{q-1}=1+\rho+\rho v,\qquad (v+1)^{q-1}=1+\rho v,\qquad \rho:=r/a\in K.
+\]
+\end{lemma}
+\begin{proof}
+$\sigma^k(a)=\wp(v+1)=a$, so $a\in K$. Because $v\notin K$, $X^2+X+a$ is irreducible over $K$, which means $\Tr_{K/\F_2}(a)=1$. Conversely, for such $a$ the two roots of $X^2+X+a$ lie in $F\setminus K$ and are swapped by $\sigma^k$, so they lie in $U_1$. From $v^{2^{j+1}}=v^{2^j}+a^{2^j}$ we get $v^q=v+L(a)$, and $\sigma^k(r)=\sigma(v+1)+(v+1)=r$. Finally $v^{q-1}=\sigma(v)/v=1+r/v$ with $1/v=(v+1)/a$, and $(v+1)^{q-1}=1+r/(v+1)=1+rv/a$.
+\end{proof}
+
+\begin{proposition}\label{prop:linear}
+Let $k$ be even and $v\in U_1$, $a=\wp(v)$, $r=L(a)$, $\rho=r/a$. Put $W=\sum_{i=0}^{k-1}\sigma^i(1+\rho)\,S_i(r)\in K$. Then
+\[
+\lambda=1+\Tr_{K/\F_q}(\rho),\qquad \Psi_3(v)=\lambda v+W,\qquad \Psi_1(v)=\lambda v+W+\lambda+1.
+\]
+\end{proposition}
+\begin{proof}
+For $c\in K$, Lemma~\ref{lem:coords} gives $S_k(cv)=\sum_{i<k}\sigma^i(c)\bigl(v+S_i(r)\bigr)=\Tr_{K/\F_q}(c)\,v+\sum_{i<k}\sigma^i(c)S_i(r)$. With $c=1$ and $k$ even, $S_k(v)=\sum_{i<k}S_i(r)$. Using $(v+1)^{q-1}=1+\rho v$ gives $\Psi_3(v)=(1+\Tr\rho)v+\sum_i\sigma^i(1+\rho)S_i(r)$. Using $v^{q-1}=(1+\rho)+\rho v$ adds $S_k(1+\rho)=\Tr_{K/\F_q}(\rho)$ to this, giving $\Psi_1$. Finally $\Tr_{F/K}(v^{q-1})=v^{q-1}+(v+1)^{q-1}=\rho$, so $\lambda=1+\Tr_{K/\F_q}(\rho)$.
+\end{proof}
+
+Since $\rho=L(a)/a=1+f(a)$ with $f(a)=\sum_{j=1}^{s-1}a^{2^j-1}$, and $\Tr_{K/\F_q}(1)=0$,
+\begin{equation}\label{eq:lambda}
+\lambda=1+\Tr_{K/\F_q}\bigl(f(a)\bigr).
+\end{equation}
+By Proposition~\ref{prop:linear}, $\bar\Psi(v)=v+\gamma(a)$ with $\gamma=W/\lambda$ for Question~6.3 and $\gamma=(W+\lambda+1)/\lambda$ for Question~6.1. So $\bar\Psi(v+1)=\bar\Psi(v)+1$ and $\wp(\bar\Psi(v))=\varphi(a)$, where
+\[
+\varphi(a):=a+\gamma(a)+\gamma(a)^2 .
+\]
+
+\begin{corollary}\label{cor:phi}
+For $k$ even, $g$ is a PP if and only if $\lambda\ne 0$ on $A$ and $\varphi$ is a bijection of $A$.
+\end{corollary}
+\begin{proof}
+If $\varphi$ is bijective and $\bar\Psi(v)=\bar\Psi(v')$, then $\varphi(a)=\varphi(a')$, so $a=a'$ and $v'\in\{v,v+1\}$, and $\bar\Psi(v+1)\ne\bar\Psi(v)$. Conversely a bijective $\bar\Psi$ makes $\varphi$ surjective onto $A$.
+\end{proof}
+
+\section{The case $q=4$}
+
+\begin{theorem}\label{thm:q4}
+If $q=4$ and $4\mid e$, then $g_1$ and $g_3$ are PPs of $F$.
+\end{theorem}
+\begin{proof}
+Here $s=2$, $K=\F_{4^k}=\F_{2^{2k}}$, $r=a+a^2$, $\rho=1+a$. Let $\tau=\Tr_{K/\F_4}(a)$ and let $\omega$ be a primitive cube root of unity. For $a\in A$, $\Tr_{\F_4/\F_2}(\tau)=\Tr_{K/\F_2}(a)=1$, so $\tau\in\{\omega,\omega^2\}$. By \eqref{eq:lambda}, $\lambda=1+\tau=\tau^2\ne 0$.
+
+Write $b_n=a^{2^n}$ ($0\le n<2k$) and $P_n=\sum_{m<n}b_m$. Then $\sigma^i(a)=b_{2i}$, $S_i(a+a^2)=P_{2i}$, and
+\[
+W=\sum_{n\ \mathrm{even}}b_nP_n,\qquad W':=\sum_{n\ \mathrm{odd}}b_nP_n,\qquad W+W'=\epsilon:=\sum_{m<n}b_mb_n\in\F_2 .
+\]
+Squaring sends $b_n\mapsto b_{n+1}$ and $P_n\mapsto P_{n+1}+b_0$; for $n\le 2k-2$ there is no wrap-around. Since $\sum_{n\ \mathrm{odd}}b_n=\tau^2$, we get $W^2=W'+a\tau^2$, that is,
+\begin{equation}\label{eq:Wsq}
+\wp(W)=\epsilon+\tau^2a .
+\end{equation}
+For Question~6.3, $\gamma=W/\tau^2=\tau W$. Using \eqref{eq:Wsq}, $\tau+\tau^2=1$ and $\tau^4=\tau$,
+\[
+\varphi_3(a)=a+\tau W+\tau^2W^2=\tau^2(a+\epsilon)+W,\qquad \wp\bigl(\varphi_3(a)\bigr)=\tau a^2 .
+\]
+Now suppose $\varphi_3(a)=\varphi_3(a')$. Then $\tau(a)a^2=\tau(a')a'^2$, so $a'\in\F_4^{*}a$. The orbit $\{a,\omega a,\omega^2 a\}$ has $\Tr_{K/\F_4}$-values $\tau,\omega\tau,\omega^2\tau$, exactly two of which lie in $\{\omega,\omega^2\}$; so the orbit meets $A$ in a pair $\{a_0,\omega a_0\}$ with $\tau(a_0)=\omega$. It remains to show $\varphi_3(\omega a_0)=\varphi_3(a_0)+1$.
+
+Let $a\in A$ with $\tau(a)=\omega$. Since $\omega^{2^n}=\omega$ for even $n$ and $\omega^2$ for odd $n$, a direct expansion gives
+\[
+W(a)+W(\omega a)=\omega\,\eta,\qquad \epsilon(a)=\eta+\eta^2+1,\qquad \epsilon(\omega a)=\omega^2\eta+\omega\eta^2+1,
+\]
+where $\eta=\sum_{m<n,\ m,n\ \mathrm{even}}b_mb_n\in\F_4$. Here we used $\sum_{m<n\ \mathrm{odd}}b_mb_n=\eta^2$ and $\sum_{m\ \mathrm{even},\,n\ \mathrm{odd}}b_mb_n=\tau\cdot\tau^2=1$. Since $\tau(\omega a)=\omega^2$,
+\[
+\varphi_3(a)+\varphi_3(\omega a)=\omega^2\epsilon(a)+\omega\,\epsilon(\omega a)+\omega\eta=(1+\omega+\omega^2)\eta+\omega+\omega^2=1 .
+\]
+Hence $\varphi_3$ is injective, so bijective on $A$. For Question~6.1, $\gamma_1=\gamma_3+1+1/\lambda=\gamma_3+1+\tau$, so $\varphi_1=\varphi_3+\wp(\tau)=\varphi_3+1$, which is also a bijection of $A$. Corollary~\ref{cor:phi} finishes the proof.
+\end{proof}
+
+\section{The case $q\ge 8$, $e\ge 8$}
+
+\begin{proposition}\label{prop:weil}
+Let $q=2^s\ge 8$ and let $k\ge 4$ be even. Then there is $a\in K$ with $\Tr_{K/\F_2}(a)=1$ and $\Tr_{K/\F_q}(f(a))=1$. Consequently $\lambda$ vanishes on $U_1$, and neither $g_1$ nor $g_3$ is a PP of $F$.
+\end{proposition}
+\begin{proof}
+Let $\chi(y)=(-1)^{\Tr_{K/\F_2}(y)}$ and let $N$ be the number of such $a$. Since $\Tr_{\F_q/\F_2}(\beta\Tr_{K/\F_q}(y))=\Tr_{K/\F_2}(\beta y)$,
+\[
+N=\frac{1}{2q}\sum_{\varepsilon\in\F_2}\sum_{\beta\in\F_q}(-1)^{\varepsilon+\Tr_{\F_q/\F_2}(\beta)}\sum_{a\in K}\chi\bigl(\varepsilon a+\beta f(a)\bigr).
+\]
+The term $(0,0)$ contributes $q^k$, and $(1,0)$ contributes $0$. For $\beta\ne0$, the polynomial $\varepsilon X+\beta f(X)$ has odd degree $d=2^{s-1}-1\ge 3$, so by Weil's bound \cite[Thm.~5.38]{LN} its sum has absolute value at most $(d-1)q^{k/2}$. Hence
+\[
+N\ \ge\ \frac{q^{k/2}}{2q}\Bigl(q^{k/2}-(q-1)(q-4)\Bigr)>0,
+\]
+because $q^{k/2}\ge q^2$. For such $a$, \eqref{eq:lambda} gives $\lambda=0$ at both $v\in U_1$ with $\wp(v)=a$, and Proposition~\ref{prop:crit} applies.
+\end{proof}
+
+\begin{remark}
+For $k=2$ the bound fails, and this is genuine: at $e=4$, condition (i) holds unless $q\equiv 3\pmod 5$ (Section~\ref{sec:e4}).
+\end{remark}
+
+\section{The case $e=4$}\label{sec:e4}
+
+Let $k=2$, $v\in U_1$, $v_i=\sigma^i(v)$, so $v_2=v_0+1$ and $v_3=v_1+1$. Let $\mu_{m}$ denote the group of $m$-th roots of unity in $\F_{q^4}$.
+
+\begin{lemma}\label{lem:cayley}
+The map $v\mapsto z=v/(v+1)$ is a bijection $U_1\to\mu_{q^2+1}\setminus\{1\}$, with inverse $z\mapsto z/(z+1)$. Writing $z_i=\sigma^i(z)=z^{q^i}$, we have $z_i=v_i/v_{i+2}$.
+\end{lemma}
+\begin{proof}
+$\sigma^2(z)=v_2/v_0=z^{-1}$, so $z^{q^2+1}=1$, and $z\ne1$. If $z\in\mu_{q^2+1}\setminus\{1\}$ and $v=z/(z+1)$, then $\sigma^2(v)=z^{-1}/(z^{-1}+1)=1/(1+z)=v+1$.
+\end{proof}
+
+\begin{proposition}\label{prop:e4}
+For $e=4$:
+\[
+\Psi_1(v)=\frac{v_2(v_1^2+v_0)}{v_0v_1},\qquad
+\lambda(v)=\frac{(v_1^2+v_0)\,(v_2^2v_3+v_0^2v_1)}{v_0v_1v_2v_3},\qquad
+\Psi_3(v)=\sigma^2\bigl(\Psi_1(v)\bigr)+1 .
+\]
+If $\lambda(v)\ne0$, then $\bar\Psi_1(v)/(\bar\Psi_1(v)+1)=z^{-(q+2)}$.
+\end{proposition}
+\begin{proof}
+For $k=2$, $v+S_2(v)=v_1$ and $S_2(1)=0$, so $\Psi_1(v)=v_1+v_1/v_0+v_2/v_1$. Its numerator over $v_0v_1$ is $v_0v_1^2+v_1^2+v_0^2+v_0=v_2(v_1^2+v_0)$. Next, $\sigma^2(\Psi_1)=v_0(v_3^2+v_2)/(v_2v_3)$ and $v_3^2+v_2=v_1^2+v_0$, which gives $\lambda=\Psi_1+\sigma^2(\Psi_1)$ in the stated form. Also $\Psi_3(v)=v_1+v_3/v_2+v_0/v_3=\sigma^2(\Psi_1(v))+v_1+v_3=\sigma^2(\Psi_1(v))+1$. Finally $\bar\Psi_1+1=\sigma^2(\Psi_1)/\lambda$, so
+\[
+\frac{\bar\Psi_1}{\bar\Psi_1+1}=\frac{\Psi_1}{\sigma^2(\Psi_1)}=\frac{v_2^2v_3}{v_0^2v_1}=z_0^{-2}z_1^{-1}=z^{-(q+2)} .\qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:e4}
+Let $e=4$. If $q\equiv 3\pmod 5$, neither $g_1$ nor $g_3$ is a PP. If $q\not\equiv3\pmod5$, $g_1$ is a PP.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:e4}, $\lambda(v)=0$ if and only if $z^{2q-1}=1$ or $z^{q+2}=1$. Since $q^2+1=(q+2)(q-2)+5$ and $4(q^2+1)=(2q-1)(2q+1)+5$, we have $\gcd(q+2,q^2+1)=\gcd(q+2,5)$ and $\gcd(2q-1,q^2+1)=\gcd(2q-1,5)$. Both equal $5$ when $q\equiv3\pmod5$ and $1$ otherwise.
+
+If $q\equiv3\pmod5$, then $5\mid q^2+1$; any $z\in\mu_5\setminus\{1\}$ has $z^{q+2}=1$, so $\lambda$ vanishes and Proposition~\ref{prop:crit} rules out both polynomials.
+
+If $q\not\equiv3\pmod5$, then $\lambda\ne0$ on $U_1$, and by Lemma~\ref{lem:cayley} and Proposition~\ref{prop:e4}, $\bar\Psi_1$ is conjugate to $z\mapsto z^{-(q+2)}$ on $\mu_{q^2+1}\setminus\{1\}$. This map is a bijection because $\gcd(q+2,q^2+1)=1$.
+\end{proof}
+
+Theorems~\ref{thm:q4}, \ref{thm:e4}, Lemma~\ref{lem:kodd} and Proposition~\ref{prop:weil} together prove Theorem~\ref{thm:61}, and parts (1)--(2) of Theorem~\ref{thm:63}.
+
+\subsection*{Question 6.3 at $e=4$}
+For $e=4$, \eqref{eq:forms} reads $g_1(x)=x^q+T+T\,u^{q-1}$ and $g_3(x)=x^q+T\,\sigma^2(u)^{q-1}$, since $x+u=x^q$. Hence $\sigma^2(g_1(x))+g_3(x)=x^q+x^{q^3}+T=x+x^{q^2}$, that is,
+\[
+g_3=\sigma^2\circ g_1+\Tr_{\F_{q^4}/\F_{q^2}} .
+\]
+So for $q\not\equiv3\pmod5$, $g_3$ is a PP if and only if the permutation $g_1$ stays a permutation after adding $\Tr_{\F_{q^4}/\F_{q^2}}$. Equivalently, by Proposition~\ref{prop:linear}, $\bar\Psi_3=\bar\Psi_1+1+1/\lambda$, and $g_3$ is a PP if and only if
+\[
+y\ \longmapsto\ y+\frac{1}{\lambda\bigl(\bar\Psi_1^{-1}(y)\bigr)}
+\]
+permutes $U_1$. This map preserves every coset $y+\F_q$. In the $z$-coordinate, $1/\lambda$ is a rational function of $(z,z^q)$, while $\bar\Psi_1^{-1}$ is the exponent map $z\mapsto z^{-(q+2)^{-1}}$. Numerically the composite behaves like a random map: on a fibre of size $q/2$ its image has about $(1-e^{-1})q/2$ elements. We could not find an algebraic family of collisions, and none of the power-sum (Hermite) tests we tried has a closed form valid for all $s$. For $s\equiv0\pmod4$ the weight-$3$ exponent $j=7$ already detects non-bijectivity for $s=4,8,12$.
+
+\section{Computations}\label{sec:comp}
+
+\subsection*{The $(\alpha,x)$-model}
+For $e=4$ every class $\{a,\bar a\}\subset A$ is $a=x+\alpha r$ with $\alpha=a+\bar a\in\F_q$, $\Tr_{\F_q/\F_2}(\alpha)=1$, $r=L(a)$, $x\in\F_q$, and $\Tr_{\F_q/\F_2}(x)=e_2(\alpha)$. Here $e_2(\alpha)=\sum_{i<j<s}\alpha^{2^i+2^j}$, so $L(\alpha r)=r+e_2(\alpha)$. In these coordinates, with $N=x^2+\alpha x+\alpha^3$ and $D=N+x$, one finds $\lambda=D/N$, and the class map of $\varphi$ is
+\[
+(\alpha,x)\mapsto\bigl(\alpha+P+P^2,\ x+Q+Q^2+\alpha P+(\alpha+1)P^2+P^3\bigr),\qquad P=\tfrac{N+\alpha^2}{D},
+\]
+with $Q=(\alpha+1)x/D$ for Question~6.1 and $Q=\alpha x/D$ for Question~6.3. This model uses only $\F_q$-arithmetic. We checked it value by value against the definition of $\varphi$ for $s\le 10$.
+
+\subsection*{Certificates}
+Collisions were found in the $(\alpha,x)$-model, by birthday search for $s\le 22$ and by sampling one fibre for $24\le s\le 32$. Each was then lifted to an explicit pair $x\ne x'$ in $\F_{q^4}$ with $g_3(x)=g_3(x')$. The lift computes $v$, $u=\lambda(v')v$, $u'=\lambda(v)v'$, then $x,x'$ with $S_2(x)=u$, $S_2(x')=u'$, and finally corrects $x'$ by an element of $\F_q$. The equality was verified with the paper's own $S$-formula in independent big-integer code over $\F_{2^{4s}}$. For $s=4,5$ it was also verified with the defining recurrence. The certificates cover every $s\le 32$ with $s\ge 4$ and $s\not\equiv 3\pmod 4$. Together with Theorem~\ref{thm:e4} for $s\equiv3\pmod4$, this proves part (3) of Theorem~\ref{thm:63}.
+
+\subsection*{Further checks}
+The reduced criterion (Corollary~\ref{cor:phi}) agrees with brute force on all of $F$ for $(q,e)\in\{(4,4),(4,8),(4,12),(8,4),(8,8),(16,4),(32,4)\}$. It was run for $e=4$ with $s\le 12$, for $e=8$ with $s\le 6$, for $e=12$ with $s\le 3$, and for $q=4$ with $e\le 24$. All results match Theorems~\ref{thm:61}--\ref{thm:63}. The identities of Propositions~\ref{prop:linear} and~\ref{prop:e4}, the formula $\wp(\varphi_3)=\tau a^2$ and the relation $\varphi_3(\omega a)=\varphi_3(a)+1$ were each checked numerically in several fields.
+
+\subsection*{Acknowledgements}
+The computations, the Lean formalization and the first draft of this note were produced with
+the assistance of Claude (Anthropic), an AI model; I checked and edited the results. This note
+has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{FK} N.~Fernando, B.~Kousik, \emph{A further study of polynomial $g_{n,q}$ over finite fields}, arXiv:2606.01037 (2026).
+\bibitem{AGW} A.~Akbary, D.~Ghioca, Q.~Wang, \emph{On constructing permutations of finite fields}, Finite Fields Appl.\ 17 (2011) 51--67.
+\bibitem{LN} R.~Lidl, H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge Univ.\ Press, 1997.
+\end{thebibliography}
+\end{document}

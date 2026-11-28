@@ -14,6 +14,35 @@ The website for this repository is available at:
 📄 **[View Resume (PDF)](https://drive.google.com/file/d/1O00_kj181hlyb07WNwXwp2pHw09CiEsw/view?usp=sharing)**
 
 
+## Research Preprints
+
+Original results with full source: paper, LaTeX, code and verification scripts. These are
+preprints and have not been refereed.
+
+### The 5-Sparsity of Xⁿ − 1 over 𝔽₂
+**November 2026**
+
+Classifies the n for which every irreducible factor of Xⁿ − 1 over 𝔽₂ has at most five terms:
+writing n = 2ᵏm with m odd, this happens exactly when rad(m) ∈ {1, 3, 5, 7, 15, 21, 31, 73}.
+The algebraic core is formalized in Lean 4 with Mathlib.
+
+📄 **[PDF](research/5-sparsity-F2/paper/sparse5-F2.pdf)** · 🧮 **[Lean 4 project](research/5-sparsity-F2/lean)** ·
+🐍 **[Scripts](research/5-sparsity-F2/scripts)** · 📁 **[Everything](research/5-sparsity-F2)**
+
+---
+
+### Answers to Questions 6.1 and 6.3 of Fernando–Kousik on Hou's Polynomial g_{n,q}
+**November 2026**
+
+Determines when g_{n,q} permutes 𝔽_{qᵉ} for two digit patterns posed as open questions in
+arXiv:2606.01037. Question 6.1 is settled completely. Question 6.3 is settled except for some
+cases with e = 4 and q ≥ 2³³; collisions are certified by computer for all q ≤ 2³².
+
+📄 **[PDF](research/gnq-questions-6.1-6.3/paper/gnq-Q61-Q63.pdf)** ·
+🐍 **[Scripts & certificates](research/gnq-questions-6.1-6.3/scripts)** · 📁 **[Everything](research/gnq-questions-6.1-6.3)**
+
+---
+
 ## Papers
 
 ### A Probabilistic Analysis and Optimization of a Casino Game  

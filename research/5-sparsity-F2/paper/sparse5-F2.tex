@@ -1,0 +1,494 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\status}[1]{\textsf{\small[#1]}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{3em}
+
+\title{The $5$-sparsity of $X^n-1$ over $\F_2$}
+\author{Andrei Cezar Dragomir}
+\date{23 November 2026}
+
+
+
+\begin{document}
+\begin{abstract}
+Call $X^n-1$ \emph{$t$-sparse} over $\F_q$ if each of its monic irreducible factors has at most
+$t$ nonzero coefficients. Over $\F_2$ every irreducible polynomial other than $X+1$ has an odd
+number of terms, so after the $3$-sparse case (Oliveira--Reis) the first new level is $t=5$.
+We prove: writing $n=2^\lambda m$ with $m$ odd, $X^n-1$ is $5$-sparse over $\F_2$ if and only if
+\[
+\rad(m)\in\{1,3,5,7,15,21,31,73\}.
+\]
+In particular the primes $r$ for which $X^r-1$ is $5$-sparse are exactly $3,5,7,31,73$; this
+settles the prime case of the conjecture stated in our earlier notes, which had been checked
+only for $r\le 3373$. The main tool is the cubing transform $f\mapsto T(f)$ with
+$T(f)(X^3)=f_0^3+f_1^3+f_2^3+f_0f_1f_2$, which sends the minimal polynomial of $\zeta$ to that
+of $\zeta^3$. All exponents produced by iterating $T$ are linear forms in the exponents of $f$,
+which reduces the infinite problem to an exact, finite linear-algebra computation. For primes
+of even order we give a short proof by hand. The algebraic part of the argument is formalized
+in Lean~4 with Mathlib.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Throughout, $\F_2$ is the field with two elements, and for $f\in\F_2[X]$ we write
+$\supp f=\{i: [X^i]f\ne0\}$ and $\wt f=|\supp f|$. For $\zeta$ in an algebraic closure of
+$\F_2$ we write $M_\zeta$ for its minimal polynomial over $\F_2$. For odd $d$, $\Phi_d$ is the
+$d$-th cyclotomic polynomial and $\ord_d(2)$ is the order of $2$ modulo $d$; the irreducible
+factors of $\Phi_d$ over $\F_2$ are the $M_\zeta$ with $\zeta$ of order $d$, all of degree
+$\ord_d(2)$.
+
+\begin{definition}
+For $t\ge2$, $X^n-1$ is \emph{$t$-sparse over $\F_q$} if every monic irreducible factor of
+$X^n-1$ in $\F_q[X]$ has weight at most $t$.
+\end{definition}
+
+Oliveira and Reis \cite{OR} classified the $3$-sparse $X^n-1$ over $\F_2$ and $\F_4$ and asked
+for general $q$; Cheng settled odd $q$ \cite{Ch1} and even $q$ \cite{Ch2}. Zhu and Wu
+\cite{ZW} recently classified the cyclotomic polynomials $\Phi_n$ all of whose factors are
+trinomials. In earlier notes for this project we classified $4$-sparsity over every finite
+field. Over $\F_2$, $4$-sparse is the same as $3$-sparse (Lemma~\ref{lem:odd}), so the first
+new level over $\F_2$ is $t=5$. For it we had proved the composite part and stated the
+following conjecture, supported by computation for primes $r\le3373$.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+\status{Proved; computer-assisted}
+Let $n=2^\lambda m$ with $m$ odd. Then $X^n-1$ is $5$-sparse over $\F_2$ if and only if
+\[
+\rad(m)\in\{1,\;3,\;5,\;7,\;15,\;21,\;31,\;73\},
+\]
+equivalently $\rad(m)\mid 15$, $\rad(m)\mid 21$, or $\rad(m)\in\{31,73\}$.
+\end{theorem}
+
+\begin{theorem}[Prime case]\label{thm:prime}
+\status{Proved; computer-assisted}
+For an odd prime $r$, $X^r-1$ is $5$-sparse over $\F_2$ if and only if
+$r\in\{3,5,7,31,73\}$.
+\end{theorem}
+
+The prime $73$ is sporadic: $\ord_{73}(2)=9$, yet all eight factors of $\Phi_{73}$ have weight
+$3$ or $5$. It plays the role that $7$ plays in the $3$-sparse problem.
+
+For primes of even order there is a short proof by hand:
+
+\begin{theorem}\label{thm:even}
+\status{Proved by hand; case table in Lean: \lean{even\_case}}
+If $r$ is a prime with $\ord_r(2)$ even, then $X^r-1$ is $5$-sparse over $\F_2$ if and only if
+$r\in\{3,5\}$.
+\end{theorem}
+
+\paragraph{Method.} If $f=M_\zeta$ and $\zeta$ has odd order prime to $3$, then $M_{\zeta^3}$ is
+an explicit polynomial $T(f)$ built from the three residue parts of $f$
+(Proposition~\ref{prop:cube}). If $X^r-1$ is $5$-sparse then $M_\zeta,M_{\zeta^3},M_{\zeta^9},
+\dots$ all have weight $3$ or $5$. The supports of these polynomials are given by linear forms in
+the exponents of $f$, with coefficients that do not depend on $f$. Two distinct forms can agree
+only on a proper subspace, and a line through the origin contains a single admissible
+(primitive) point. This makes the analysis of all degrees at once a finite and exact
+computation (Section~\ref{sec:enum}).
+
+\paragraph{Status labels and what is formal.} Every claim is labelled. The algebraic layer is
+formalized in Lean~4/Mathlib (Section~\ref{sec:lean}). This covers the lifting lemma, the
+cubing lemma, odd weight, the gcd lemma, and a \emph{chain theorem} that derives from
+$5$-sparsity exactly the hypotheses fed to the computer search. The parametric enumeration and
+the factorization certificates are exact computations in Python and FLINT. They are
+reproducible but not formalized.
+
+\section{Preliminaries}
+
+\begin{lemma}[Odd weight]\label{lem:odd}
+\status{Proved; Lean: \lean{odd\_weight\_of\_irreducible}}
+If $f\in\F_2[X]$ is irreducible of degree $\ge2$, then $\wt f$ is odd.
+\end{lemma}
+\begin{proof}
+All nonzero coefficients equal $1$, so $f(1)=\wt f \bmod 2$. If $f(1)=0$ then $X+1\mid f$,
+contradicting irreducibility.
+\end{proof}
+
+\begin{lemma}[Lifting]\label{lem:lift}
+\status{Proved; Lean: \lean{minpoly\_eq\_expand}, \lean{weight\_minpoly\_eq}}
+If $H\ge1$ and $\deg\zeta=H\deg\zeta^H$, then $M_\zeta(X)=M_{\zeta^H}(X^H)$; in particular
+$\wt M_\zeta=\wt M_{\zeta^H}$.
+\end{lemma}
+\begin{proof}
+$M_{\zeta^H}(X^H)$ is monic, vanishes at $\zeta$, and has degree $H\deg\zeta^H=\deg\zeta$.
+\end{proof}
+
+\begin{lemma}\label{lem:samedeg}
+\status{Proved; Lean: \lean{minpoly\_natDegree\_pow\_eq}}
+If $\zeta^r=1$ with $r$ prime and $r\nmid k$, then $\F_2(\zeta^k)=\F_2(\zeta)$, so
+$\deg\zeta^k=\deg\zeta$.
+\end{lemma}
+\begin{proof}
+If $kj\equiv1\pmod r$ then $\zeta=(\zeta^k)^j$.
+\end{proof}
+
+\begin{lemma}[gcd lemma]\label{lem:gcd}
+\status{Proved; Lean: \lean{not\_minpoly\_eq\_expand}}
+Let $\zeta$ have prime order $r$ and $\deg\zeta<r$. Then $\gcd(\supp M_\zeta)=1$.
+\end{lemma}
+\begin{proof}
+If $M_\zeta=h(X^g)$ with $g\ge2$, then $g\mid\deg\zeta<r$, so $r\nmid g$, and $\zeta^g$ is a root
+of $h$, of degree $\deg\zeta/g<\deg\zeta$. This contradicts Lemma~\ref{lem:samedeg}.
+\end{proof}
+
+\begin{lemma}[Orders]\label{lem:ord}
+\status{Proved, standard}
+Let $p$ be an odd prime, $e=\ord_p(2)$, and suppose $p^2\nmid 2^e-1$. Then
+$\ord_{p^k}(2)=e\,p^{k-1}$ for $k\ge1$. This applies to $p=3,5,7,31,73$, with
+$e=2,4,3,5,9$ respectively.
+\end{lemma}
+\begin{proof}
+This is the lifting-the-exponent lemma: $v_p(2^{ej}-1)=v_p(2^e-1)+v_p(j)=1+v_p(j)$. The
+hypothesis holds since $2^2-1=3$, $2^4-1=15$, $2^3-1=7$, $2^5-1=31$ and $2^9-1=7\cdot73$.
+\end{proof}
+
+\section{The cubing transform}
+
+For $f\in R[X]$ write uniquely $f=g_0(X^3)+X\,g_1(X^3)+X^2g_2(X^3)$ and define
+\[
+T(f)=g_0^3+X g_1^3+X^2g_2^3+X g_0g_1g_2 .
+\]
+Then $T(f)(X^3)=f_0^3+f_1^3+f_2^3+f_0f_1f_2$ with $f_i=X^ig_i(X^3)$, the part of $f$ with exponents
+$\equiv i\pmod 3$. On supports over $\F_2$, $3\cdot\supp T(f)$ consists of the integers that occur
+an odd number of times in the list
+\begin{equation}\label{eq:terms}
+\{2x+y:\ x,y\in E_i,\ i=0,1,2\}\ \cup\ \{x+y+z:\ x\in E_0,y\in E_1,z\in E_2\},
+\end{equation}
+where $E_i=\{e\in\supp f: e\equiv i\pmod3\}$. Write $T(E)$ for this support operation.
+
+\begin{lemma}\label{lem:identity}
+\status{Proved; Lean: \lean{cube\_identity}}
+In a commutative ring with $2=0$, $a+b+c=0$ implies $a^3+b^3+c^3+abc=0$.
+\end{lemma}
+\begin{proof}
+With $c=a+b$: $a^3+b^3+(a+b)^3+ab(a+b)=2(a^3+b^3)+4ab(a+b)=0$.
+\end{proof}
+
+\begin{proposition}[Cubing lemma]\label{prop:cube}
+\status{Proved; Lean: \lean{cubeT\_aeval}, \lean{cubeT\_monic\_natDegree},
+\lean{minpoly\_cube}}
+Let $\zeta^r=1$ with $r\ne3$ prime and $\deg\zeta\ge2$. Then $M_{\zeta^3}=T(M_\zeta)$.
+\end{proposition}
+\begin{proof}
+Put $a=g_0(\zeta^3)$, $b=\zeta g_1(\zeta^3)$ and $c=\zeta^2g_2(\zeta^3)$. Then $a+b+c=M_\zeta(\zeta)=0$,
+so Lemma~\ref{lem:identity} gives $T(M_\zeta)(\zeta^3)=a^3+b^3+c^3+abc=0$. A degree count shows
+that $T(f)$ is monic of degree $\deg f$ for monic $f$ of degree $\ge2$. The only term reaching
+$X^{\deg f}$ is $X^ig_i^3$ with $i\equiv\deg f$, and the mixed term has degree $\le\deg f-1$.
+By Lemma~\ref{lem:samedeg}, $\deg\zeta^3=\deg\zeta$, so $M_{\zeta^3}$ divides $T(M_\zeta)$ and the two
+have the same degree.
+\end{proof}
+
+The identity $\prod_{\omega^3=1}(a+\omega b+\omega^2c)=a^3+b^3+c^3-3abc$ is the usual way to see
+Proposition~\ref{prop:cube}; the proof above avoids adjoining a cube root of unity. We also
+checked the proposition directly: $T(\supp M_\zeta)=\supp M_{\zeta^3}$ for all $239$
+irreducible factors of $\Phi_r$, $5\le r<400$.
+
+\begin{corollary}[Chain]\label{cor:chain}
+\status{Proved; Lean: \lean{chain}}
+Let $r\ne3$ be prime, let $X^r-1$ be $5$-sparse over $\F_2$, and let $\zeta$ have order $r$. Put
+$E_j=\supp M_{\zeta^{3^j}}$. Then for all $j\ge0$:
+\begin{enumerate}[label=(\roman*)]
+\item $E_{j+1}=T(E_j)$;
+\item $|E_j|\in\{3,5\}$;
+\item $\gcd(E_j)=1$;
+\item $\min E_j=0$, $\max E_j=\ord_r(2)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$\zeta^{3^j}$ has order $r$, so $M_{\zeta^{3^j}}$ is an irreducible factor of $X^r-1$ of degree
+$d=\ord_r(2)\ge2$ with $d<r$. Now apply Proposition~\ref{prop:cube}, the hypothesis,
+Lemma~\ref{lem:odd} and Lemma~\ref{lem:gcd}.
+\end{proof}
+
+\section{Even order: a proof by hand}\label{sec:even}
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+Let $d=\ord_r(2)=2m$. Then $2^m\equiv-1\pmod r$, so $\zeta^{-1}=\zeta^{2^m}$ is a conjugate of
+$\zeta$ and every factor of $\Phi_r$ is self-reciprocal. Here $m=1$ gives $r=3$ and $m=2$ gives
+$r=5$; both are $5$-sparse. No prime has order $6$, since $\Phi_6(2)=3$. So let $m\ge4$ and
+suppose $X^r-1$ is $5$-sparse; then $r\ne3$.
+
+A self-reciprocal $f=M_\zeta$ of odd weight $\le5$ and degree $2m$ is either $1+X^m+X^{2m}$ or
+$1+X^a+X^m+X^{2m-a}+X^{2m}$ with $0<a<m$. The first would make $\zeta^m$ a primitive cube root of
+unity, so $r\mid 3m$; this is impossible since $r>2m$ and $r\ne3$. In the second case
+$\gcd(a,m)=1$ by Lemma~\ref{lem:gcd}, and $M_{\zeta^3}=T(f)$ must again have weight $\le5$.
+
+All exponents in \eqref{eq:terms} have the form $\alpha a+\beta m$ with $|\alpha|\le3$. If two
+distinct forms agree, then $(\alpha-\alpha')a=(\beta'-\beta)m$ with $0<|\alpha-\alpha'|\le6$, so
+$m\mid\alpha-\alpha'$ because $\gcd(a,m)=1$. Hence for $m\ge7$ no two distinct forms coincide,
+and $\wt T(f)$ equals the number of forms of odd multiplicity. This number depends only on
+$(a\bmod3,m\bmod3)$:
+\begin{center}\small
+\begin{tabular}{cccl}
+\toprule
+$(a,m)\bmod 3$ & class sizes & $\wt T(f)$ & $3\cdot\supp T(f)$\\\midrule
+$(0,1),(0,2)$ & $(2,1,2),(2,2,1)$ & $11$ & $0,a,2a,3a,3m\pm a,3m,6m-3a,6m-2a,6m-a,6m$\\
+$(1,0),(2,0)$ & $(3,1,1)$ & $8$ & $0,3a,m,2m,4m,5m,6m-3a,6m$\\
+$(1,1),(2,2)$ & $(1,3,1),(1,1,3)$ & $8$ & $0,3a,m+2a,2m+a,4m-a,5m-2a,6m-3a,6m$\\
+$(1,2),(2,1)$ & $(2,2,1),(2,1,2)$ & $11$ & $0,3a,m+a,2m\pm a,2m+2a,3m,4m-2a,4m+a,5m-a,$\\
+& & & $6m-3a,6m$\\\bottomrule
+\end{tabular}
+\end{center}
+So $\wt T(f)\ge8>5$ for $m\ge7$. For $4\le m\le6$ a direct computation gives
+$\wt T(f)\in\{7,8,11\}$ for every admissible $a$. This contradicts $5$-sparsity.
+\end{proof}
+
+\section{All orders: exact enumeration of the cubing chain}\label{sec:enum}
+
+Call a finite set $E\subset\Z_{\ge0}$ \emph{admissible} if $\min E=0$, $|E|\in\{3,5\}$ and
+$\gcd E=1$. Call it \emph{chain-stable} if every iterate $T^j(E)$, $j\ge0$, is admissible. Since
+$\max T(E)=\max E$, the iterates take finitely many values, so this is a finite check for
+each $E$.
+
+\begin{proposition}\label{prop:enum}
+\status{Proved; exact computer computation}
+There are exactly $45$ chain-stable sets. Their maxima lie in $\{3,4,5,7,8,9,11\}$.
+\end{proposition}
+
+\subsection*{Why a finite computation suffices}
+Write $E=\{0,v_1,\dots,v_k\}$ with $0<v_1<\dots<v_k$, $k\in\{2,4\}$, and view
+$v=(v_1,\dots,v_k)$ as a point of the open cone $C_k\subset\Q^k$. Fix the residues
+$v\bmod 3$. Then the classes $E_i$ are fixed, and every element of the list~\eqref{eq:terms},
+divided by $3$, is the value at $v$ of a fixed $\Q$-linear form. By induction, if $v$ is fixed
+modulo $3^{\ell}$, then every exponent of $T^\ell(E)$ is the value at $v$ of a linear form with
+denominator dividing $3^\ell$. Its residue modulo $3$ is then fixed by $v\bmod 3^{\ell+1}$.
+
+Let $\Psi$ be a list of forms with multiplicity, and let $W$ be a rational subspace. For
+$v\in W$, the weight of the corresponding polynomial is the number of values $\psi(v)$ hit an
+odd number of times. Only coincidences among the forms of odd multiplicity on $W$ can lower
+this count, and each coincidence $\psi(v)=\psi'(v)$ with $\psi\ne\psi'$ on $W$ cuts out a
+hyperplane of $W$. Hence:
+\begin{enumerate}[label=(\alph*)]
+\item points of $W$ off all these hyperplanes (\emph{generic points}) all have the same weight
+$w_W$;
+\item every other point lies in one of finitely many proper subspaces, to which we recurse;
+\item if $\dim W=1$, the condition $\gcd E=1$ says $v$ is a primitive integer vector, so $W$
+contributes at most one point.
+\end{enumerate}
+The algorithm \texttt{families.py} does exactly this, with exact rational arithmetic and
+saturated integer lattice bases computed by unimodular column reduction. It starts from
+$W=\Q^k$ at level $0$. On a family with $w_W\in\{3,5\}$ it passes to level $\ell+1$ for each
+residue class of $v$ modulo $3^{\ell+1}$ inside $W$, using the generic forms. It records:
+\begin{itemize}[leftmargin=1.5em]
+\item each primitive point on a line;
+\item each family that remains unresolved at the maximum level.
+\end{itemize}
+Subspaces that miss the open cone $C_k$ are pruned by a linear program.
+
+\subsection*{Output}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+& subspaces examined & families & isolated points & largest $\max E$\\\midrule
+trinomials ($k=2$) & $3{,}915$ & $25$ & $57$ & $27$\\
+pentanomials ($k=4$) & $169{,}898$ & $71$ & $1{,}449$ & $54$\\\bottomrule
+\end{tabular}
+\end{center}
+No family survives: for trinomials and pentanomials alike, every family has generic weight outside
+$\{3,5\}$ by the third application of $T$. So every
+chain-stable $E$ is one of the $1{,}506$ isolated points. Checking each point's chain
+directly leaves exactly $45$, with maxima $3,4,5,7,8,9,11$.
+
+\subsection*{Independent check}
+A brute-force search over \emph{all} $5{,}779{,}180$ sets $E\ni0$ with $|E|\in\{3,5\}$ and
+$\max E\le110$ finds exactly the same $45$ chain-stable sets. Repeating the enumeration with the LP
+tolerance lowered from $10^{-9}$ to $10^{-13}$ gives identical output.
+
+\section{Proof of the prime case}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime}]
+\emph{Sufficiency.} $\Phi_3$ and $\Phi_5$ are irreducible of weight $3$ and $5$. For $r=7,31$
+the factors have degree $3$ and $5$, so weight at most $5$ by Lemma~\ref{lem:odd}. For $r=73$
+the eight factors of $\Phi_{73}$ have supports
+\[
+\{0,1,9\},\{0,8,9\},\{0,1,2,4,9\},\{0,1,3,6,9\},\{0,2,5,6,9\},\{0,3,4,7,9\},\{0,3,6,8,9\},
+\{0,5,7,8,9\}.
+\]
+
+\emph{Necessity.} Let $r\ne3$ be a prime with $X^r-1$ $5$-sparse, and let $d=\ord_r(2)$. By
+Corollary~\ref{cor:chain}, $\supp M_\zeta$ is chain-stable with maximum $d$, so
+$d\in\{3,4,5,7,8,9,11\}$ by Proposition~\ref{prop:enum}. The primes with these orders are
+the primitive prime divisors of $2^d-1$:
+\[
+d=3\!:\,7;\quad d=4\!:\,5;\quad d=5\!:\,31;\quad d=7\!:\,127;\quad d=8\!:\,17;\quad
+d=9\!:\,73;\quad d=11\!:\,23,89.
+\]
+The four primes not in the list each have a factor of weight $7$ or more \status{exact
+factorization, FLINT}:
+\begin{center}\small
+\begin{tabular}{rrrl}
+\toprule
+$r$ & $\ord_r 2$ & weight & support of one factor of $\Phi_r$\\\midrule
+$17$ & $8$ & $7$ & $\{0,1,2,4,6,7,8\}$\\
+$23$ & $11$ & $7$ & $\{0,1,5,6,7,9,11\}$\\
+$89$ & $11$ & $11$ & $\{0,1,2,3,4,5,6,7,8,10,11\}$\\
+$127$ & $7$ & $7$ & $\{0,1,2,3,4,5,7\}$\\\bottomrule
+\end{tabular}
+\end{center}
+(For $r=17$ the factor is self-reciprocal, as Theorem~\ref{thm:even} predicts.)
+\end{proof}
+
+\section{Proof of the main theorem}
+
+By Lemma~\ref{lem:odd}, $X^{2n}-1=(X^n-1)^2$ \status{Lean: \lean{isSparse\_two\_mul\_iff}}, so
+only $m$ matters. Since $X^d-1\mid X^m-1$ for $d\mid m$ \status{Lean: \lean{IsSparse.of\_dvd}},
+$X^m-1$ is $5$-sparse if and only if every $\Phi_d$ with $d\mid m$ has all factors of weight
+$\le5$.
+
+\emph{Sufficiency.} Let $\rad(m)$ be in the list and let $1<d\mid m$. Define a core $c\mid d$:
+\begin{itemize}[leftmargin=1.5em]
+\item $c=p$ if $d=p^k$ with $p\in\{3,5,7,31,73\}$;
+\item $c=15$ if $d=3^a5^b$ with $a,b\ge1$;
+\item $c=21$ if $d=3\cdot7^b$;
+\item $c=63$ if $d=3^a7^b$ with $a\ge2$, $b\ge1$.
+\end{itemize}
+By Lemma~\ref{lem:ord}:
+\begin{gather*}
+\ord_{3^a5^b}(2)=\operatorname{lcm}(2\cdot3^{a-1},4\cdot5^{b-1})=4\cdot3^{a-1}5^{b-1},\qquad
+\ord_{3\cdot7^b}(2)=6\cdot7^{b-1},\\
+\ord_{3^a7^b}(2)=6\cdot3^{a-2}7^{b-1}\ (a\ge2).
+\end{gather*}
+So in every case $\ord_d(2)=H\ord_c(2)$ with $H=d/c$. For $\zeta$ of order $d$, $\zeta^H$ has
+order $c$, and Lemma~\ref{lem:lift} gives $\wt M_\zeta=\wt M_{\zeta^H}$.
+
+The cores $3,5,7,15,21,31,63$ have order at most $6$. Every irreducible polynomial of degree
+$\le6$ has weight $\le5$: weight $7$ in degree $6$ would force $f=1+X+\dots+X^6=\Phi_7$, which
+is reducible. The core $73$ was treated above.
+
+\emph{Necessity.} If $\rad(m)$ has a prime factor outside $\{3,5,7,31,73\}$, use
+Theorem~\ref{thm:prime}. Otherwise $\rad(m)$ is not in the list exactly when it is divisible
+by one of $35,93,155,217,219,365,511,2263$, the products of two primes from
+$\{3,5,7,31,73\}$ other than $15$ and $21$. Each such $\Phi_d$ has a dense factor
+\status{exact factorization, FLINT}:
+\begin{center}\small
+\begin{tabular}{rrrl}
+\toprule
+$d$ & $\ord_d2$ & max weight & support of one factor\\\midrule
+$35$ & $12$ & $9$ & $\{0,1,2,4,7,8,9,10,12\}$\\
+$93$ & $10$ & $7$ & $\{0,1,2,5,7,9,10\}$\\
+$155$ & $20$ & $11$ & $\{0,2,4,6,7,8,11,12,14,17,20\}$\\
+$217$ & $15$ & $11$ & $\{0,2,3,4,5,6,8,9,11,13,15\}$\\
+$219$ & $18$ & $9$ & $\{0,1,2,4,6,7,10,12,18\}$\\
+$365$ & $36$ & $21$ & (weight $21$)\\
+$511$ & $9$ & $9$ & $\{0,1,2,3,4,5,6,8,9\}$\\
+$2263$ & $45$ & $27$ & (weight $27$)\\\bottomrule
+\end{tabular}
+\end{center}
+As a global check, Theorem~\ref{thm:main} agrees with direct factorization for all $600$ odd
+$m\le1200$. \qed
+
+\section{Lean formalization}\label{sec:lean}
+
+The project \texttt{SparseF2} (Lean~4.33.0, Mathlib tag \texttt{v4.33.0}) compiles with no
+\texttt{sorry}. \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} for \lean{chain}, \lean{minpoly\_cube}, \lean{minpoly\_eq\_expand},
+\lean{odd\_weight\_of\_irreducible}, \lean{isSparse\_two\_mul\_iff}, and only \texttt{propext} and
+\texttt{Quot.sound} for \lean{even\_case}. It contains the following results.
+
+\smallskip
+\noindent\textbf{\texttt{SparseF2/Basic.lean}}
+\begin{itemize}[leftmargin=1.5em]
+\item \lean{weight}, \lean{IsSparse} (the definition above, over any field);
+\item \lean{weight\_expand}: weight is invariant under $X\mapsto X^H$;
+\item \lean{minpoly\_eq\_expand}: Lemma~\ref{lem:lift};
+\item \lean{minpoly\_natDegree\_pow\_eq}: Lemma~\ref{lem:samedeg};
+\item \lean{not\_minpoly\_eq\_expand}: Lemma~\ref{lem:gcd};
+\item \lean{odd\_weight\_of\_irreducible}: Lemma~\ref{lem:odd};
+\item \lean{IsSparse.of\_dvd}, \lean{isSparse\_two\_mul\_iff}: only the odd part of $n$
+matters.
+\end{itemize}
+
+\noindent\textbf{\texttt{SparseF2/Cubing.lean}}
+\begin{itemize}[leftmargin=1.5em]
+\item \lean{part}, \lean{decomp}: the decomposition $f=g_0(X^3)+Xg_1(X^3)+X^2g_2(X^3)$;
+\item \lean{cubeT}, \lean{cube\_identity}, \lean{cubeT\_aeval}: Lemma~\ref{lem:identity} and
+$f(x)=0\Rightarrow T(f)(x^3)=0$;
+\item \lean{cubeT\_monic\_natDegree}: $T(f)$ is monic of degree $\deg f$;
+\item \lean{minpoly\_cube}: Proposition~\ref{prop:cube};
+\item \lean{chain}: Corollary~\ref{cor:chain}, for any field $L\supseteq\F_2$ and any $x$ with
+$x^r=1\ne x$.
+\end{itemize}
+
+\noindent\textbf{\texttt{SparseF2/EvenCase.lean}} (core Lean, no Mathlib)
+\begin{itemize}[leftmargin=1.5em]
+\item \lean{termsT}: the list \eqref{eq:terms} with multiplicity;
+\item \lean{even\_case}: the case table of Section~\ref{sec:even}. For $m\ge7$, $0<a<m$ and
+$\gcd(a,m)=1$, at least six distinct values occur an odd number of times in
+$\lean{termsT}\,[0,a,m,2m-a,2m]$. The proof splits into the eight residue cases and uses
+$\lean{omega}$ with the fifteen non-coincidences $ka\ne lm$, $1\le l<k\le6$.
+\end{itemize}
+
+\noindent\textbf{Not formalized.}
+\begin{itemize}[leftmargin=1.5em]
+\item The identification of $\supp\lean{cubeT}(f)$ over $\F_2$ with the odd-multiplicity values
+of \lean{termsT} divided by $3$ (coefficient bookkeeping mod $2$).
+\item Self-reciprocity of the factors when $\ord_r(2)$ is even.
+\item Proposition~\ref{prop:enum}.
+\item The factorization certificates.
+\item The order computations of Lemma~\ref{lem:ord}.
+\end{itemize}
+Formalizing Proposition~\ref{prop:enum} would require a verified version of the enumerator.
+This is the natural next step.
+
+\section{Reproducibility}
+
+The scripts accompanying this note are:
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{families.py}: the exact enumeration of Section~\ref{sec:enum}. Run
+\texttt{python3 families.py 2 4} and \texttt{python3 families.py 4 7}; about $4$ minutes in
+total.
+\item \texttt{check\_points.py}: checks the chain at every isolated point and runs the
+brute-force cross-check (\texttt{python3 check\_points.py 110}).
+\item \texttt{verify\_flint.py}: checks the cubing lemma against actual minimal polynomials and
+the prime certificates.
+\item \texttt{verify\_composite.py}: the composite certificates and the global check for
+$m\le1200$.
+\item \texttt{paperdata.py}, \texttt{evenforms.py}: the tables of Section~\ref{sec:even}.
+\end{itemize}
+They require \texttt{python-flint}, \texttt{sympy} and \texttt{scipy}.
+
+\paragraph{Literature check (23 Nov 2026).} Web searches for $5$-sparse and $t$-sparse
+$X^n-1$, and for citations of \cite{Ch1,Ch2}, found no treatment of $t\ge4$ beyond our own
+notes. The most recent related paper is \cite{ZW}. Since I could not use MathSciNet or
+Google Scholar citation tracking, an unpublished overlap cannot be excluded.
+
+\subsection*{Acknowledgements}
+The computations, the Lean formalization and the first draft of this note were produced with
+the assistance of Claude (Anthropic), an AI model; I checked and edited the results. This note
+has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{OR} D.~Oliveira, L.~Reis, On polynomials $x^n-1$ over binary fields whose irreducible
+factors are binomials and trinomials, \emph{Finite Fields Appl.} 73 (2021) 101837.
+\bibitem{Ch1} K.~Cheng, The $3$-sparsity of $X^n-1$ over finite fields, arXiv:2507.06655.
+\bibitem{Ch2} K.~Cheng, The $3$-sparsity of $X^n-1$ over finite fields, II, arXiv:2507.10779
+(v2, April 2026).
+\bibitem{ZW} L.~Zhu, H.~Wu, Cyclotomic polynomials with trinomial irreducible factors over
+finite fields, arXiv:2611.00647.
+\bibitem{LN} R.~Lidl, H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge Univ.\ Press,
+1997.
+\end{thebibliography}
+
+\end{document}
