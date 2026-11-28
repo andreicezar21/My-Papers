@@ -1,5 +1,7 @@
 # On Two Digit Patterns for Hou's Polynomial g_{n,q}: Answers to Questions 6.1 and 6.3 of Fernando–Kousik
 
+> **Status** · Family 002 · ID 002-a · Version `v1` · Dated 24 November 2026 (on the paper) · Posted here 28 November 2026 · Refereed: no · Lean: none · CI: n/a
+
 **Andrei Cezar Dragomir · November 2026 · preprint, not refereed**
 
 📄 **[Read the paper (PDF)](paper/gnq-Q61-Q63.pdf)** · [LaTeX source](paper/gnq-Q61-Q63.tex)
@@ -42,6 +44,21 @@ either q = 4 and 4 | e, or e = 4 and q ≢ 3 (mod 5).
 pairs x ≠ x′ in 𝔽_{q⁴} with g(x) = g(x′), for every 4 ≤ s ≤ 32 with s ≢ 3 (mod 4). Each entry
 gives s, the modulus of GF(2^{4s}) as an integer bitmask, x, x′ and the common value. They can be
 re-checked with `cert.py`. Requirements: Python 3, `numpy`, `sympy`.
+
+## Cite
+
+Please cite the version you used. The same entry is in [`CITATION.bib`](CITATION.bib).
+
+```bibtex
+@misc{dragomir2026gnq,
+  author       = {Dragomir, Andrei Cezar},
+  title        = {On Two Digit Patterns for {$g_{n,q}$}: Answers to {Questions} 6.1 and 6.3 of {Fernando} and {Kousik}},
+  year         = {2026},
+  month        = nov,
+  howpublished = {\url{https://github.com/andreicezar21/My-Papers/tree/main/research/gnq-questions-6.1-6.3}},
+  note         = {Preprint, not refereed. Version 1.}
+}
+```
 
 ## Acknowledgements
 

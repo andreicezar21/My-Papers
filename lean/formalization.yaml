@@ -1,0 +1,32 @@
+# Catalogue of formal proofs in this repository.
+#
+# Each Lean project stays in its manuscript folder, and this file points to it. Manuscripts that
+# have no Lean formalization (currently 002-a) are not listed.
+
+- id: 001-a
+  title: "The 5-Sparsity of Xⁿ − 1 over 𝔽₂"
+  paper: research/5-sparsity-F2/paper/sparse5-F2.pdf
+  lean_project: research/5-sparsity-F2/lean
+  toolchain: leanprover/lean4:v4.33.0   # from research/5-sparsity-F2/lean/lean-toolchain
+  mathlib: v4.33.0                      # from research/5-sparsity-F2/lean/lakefile.lean
+  formalized:                           # main theorems, all in namespace SparseF2
+    - minpoly_eq_expand                 # SparseF2/Basic.lean: lifting lemma
+    - weight_expand                     # SparseF2/Basic.lean
+    - not_minpoly_eq_expand             # SparseF2/Basic.lean: gcd lemma
+    - odd_weight_of_irreducible         # SparseF2/Basic.lean
+    - IsSparse.of_dvd                   # SparseF2/Basic.lean
+    - isSparse_two_mul_iff              # SparseF2/Basic.lean: reduction to the odd part of n
+    - minpoly_cube                      # SparseF2/Cubing.lean: M_{x³} = T(M_x)
+    - chain                             # SparseF2/Cubing.lean: input to the computer search
+    - even_case                         # SparseF2/EvenCase.lean: primes of even order (core Lean only)
+  not_formalized:
+    - the exact parametric enumeration (scripts/families.py)
+    - the FLINT factorization certificates
+    - the order computations (Section 8 of the paper)
+    - the statement of the main theorem as a whole (no Lean theorem states the classification)
+  sorry_free: true
+  sorry_check: >-
+    grep -rnE '\bsorry\b|\badmit\b|^\s*axiom\b|native_decide|implemented_by|@\[extern'
+    over SparseF2.lean and SparseF2/*.lean found no matches (2026-11-28).
+  builds: pending                       # set from the CI run of .github/workflows/lean.yml
+  author_of_lean: Claude (Anthropic)

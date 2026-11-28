@@ -1,5 +1,7 @@
 # The 5-Sparsity of Xⁿ − 1 over 𝔽₂
 
+> **Status** · Family 001 · ID 001-a · Version `v1` · Dated 23 November 2026 (on the paper) · Posted here 28 November 2026 · Refereed: no · Lean: partial · CI: [![Lean](https://github.com/andreicezar21/My-Papers/actions/workflows/lean.yml/badge.svg)](https://github.com/andreicezar21/My-Papers/actions/workflows/lean.yml)
+
 **Andrei Cezar Dragomir · November 2026 · preprint, not refereed**
 
 📄 **[Read the paper (PDF)](paper/sparse5-F2.pdf)** · [LaTeX source](paper/sparse5-F2.tex)
@@ -51,6 +53,21 @@ computations. These are exact computations in `scripts/`.
 
 Requirements: Python 3, `python-flint`, `sympy`, `scipy`. See [`scripts/README.md`](scripts/README.md) for
 what each script checks. `families.py` is the exact enumeration (about 4 minutes in total).
+
+## Cite
+
+Please cite the version you used. The same entry is in [`CITATION.bib`](CITATION.bib).
+
+```bibtex
+@misc{dragomir2026sparse5,
+  author       = {Dragomir, Andrei Cezar},
+  title        = {The 5-Sparsity of {$X^n-1$} over {$\mathbb{F}_2$}},
+  year         = {2026},
+  month        = nov,
+  howpublished = {\url{https://github.com/andreicezar21/My-Papers/tree/main/research/5-sparsity-F2}},
+  note         = {Preprint, not refereed. Version 1.}
+}
+```
 
 ## Acknowledgements
 

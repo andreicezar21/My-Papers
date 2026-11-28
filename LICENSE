@@ -1,0 +1,37 @@
+This repository is under two licenses, depending on the kind of file.
+
+1. Papers and text: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+   This covers the manuscripts (PDF and LaTeX sources), the README files and the other
+   documentation in this repository. The full legal code is at
+   https://creativecommons.org/licenses/by/4.0/legalcode
+
+   Copyright (c) 2026 Andrei Cezar Dragomir
+
+2. Code: MIT License
+
+   This covers the scripts (for example research/*/scripts/) and the Lean projects (for example
+   research/5-sparsity-F2/lean/), including data files that the scripts produce or check, such
+   as the certificate JSON files.
+
+   MIT License
+
+   Copyright (c) 2026 Andrei Cezar Dragomir
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.

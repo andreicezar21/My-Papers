@@ -1,83 +1,95 @@
-# Andrei Dragomir – Papers & Research
+# My Papers
 
-This repository hosts my academic papers and research projects in probability theory,
-statistics, and data analysis. The papers are written with a focus on mathematical rigor,
-clear modeling assumptions, and empirical validation where applicable.
+Mathematics preprints and supporting artifacts by Andrei Cezar Dragomir, a pure mathematics
+student at the University of Waterloo. Each preprint comes with its LaTeX source, the scripts and
+certificates used to check it, and, where one exists, a Lean 4 formalization. Website:
+[andreicezar21.github.io/Website](https://andreicezar21.github.io/Website/). Contact:
+andreicezar21@gmail.com.
 
-The website for this repository is available at:  
-👉 https://andreicezar21.github.io
+## Navigating the collection
 
----
+- [`CONTENTS.md`](CONTENTS.md): every manuscript in one table, with its family, ID, version,
+  status and links.
+- [`history.md`](history.md): the public release and revision log.
+- [`lean/formalization.yaml`](lean/formalization.yaml): a catalogue of what is formally verified
+  in Lean, and what is not.
+- Families. Each line of work has a three-digit family number.
+  - `001` Sparse irreducible factors of Xⁿ − 1:
+    [`research/5-sparsity-F2/`](research/5-sparsity-F2)
+  - `002` Hou's polynomial g_{n,q}, Fernando–Kousik Questions 6.1 and 6.3:
+    [`research/gnq-questions-6.1-6.3/`](research/gnq-questions-6.1-6.3)
+- [`papers/`](papers): older papers in probability and statistics. These are kept separate from
+  the research preprints.
 
-## Resume
+## Results
 
-📄 **[View Resume (PDF)](https://drive.google.com/file/d/1O00_kj181hlyb07WNwXwp2pHw09CiEsw/view?usp=sharing)**
+### 001-a · The 5-Sparsity of Xⁿ − 1 over 𝔽₂
 
+23 November 2026 · v1
 
-## Research Preprints
+Writing n = 2ᵏm with m odd, Xⁿ − 1 is 5-sparse over 𝔽₂ (every monic irreducible factor has at
+most five nonzero coefficients) if and only if rad(m) ∈ {1, 3, 5, 7, 15, 21, 31, 73}.
 
-Original results with full source: paper, LaTeX, code and verification scripts. These are
-preprints and have not been refereed.
+Status: preprint, not refereed. The algebraic core is formalized in Lean 4. The enumeration and
+the certificates are checked by computer.
 
-### The 5-Sparsity of Xⁿ − 1 over 𝔽₂
-**November 2026**
+[PDF](research/5-sparsity-F2/paper/sparse5-F2.pdf) ·
+[LaTeX](research/5-sparsity-F2/paper/sparse5-F2.tex) ·
+[Lean](research/5-sparsity-F2/lean) ·
+[Scripts](research/5-sparsity-F2/scripts) ·
+[Cite](research/5-sparsity-F2/CITATION.bib)
 
-Classifies the n for which every irreducible factor of Xⁿ − 1 over 𝔽₂ has at most five terms:
-writing n = 2ᵏm with m odd, this happens exactly when rad(m) ∈ {1, 3, 5, 7, 15, 21, 31, 73}.
-The algebraic core is formalized in Lean 4 with Mathlib.
+### 002-a · On Two Digit Patterns for Hou's Polynomial g_{n,q}: Answers to Questions 6.1 and 6.3 of Fernando–Kousik
 
-📄 **[PDF](research/5-sparsity-F2/paper/sparse5-F2.pdf)** · 🧮 **[Lean 4 project](research/5-sparsity-F2/lean)** ·
-🐍 **[Scripts](research/5-sparsity-F2/scripts)** · 📁 **[Everything](research/5-sparsity-F2)**
+24 November 2026 · v1
 
----
+Let q = 2ˢ ≥ 4 and let e be even. For the digit pattern of Question 6.1, g_{n,q} permutes 𝔽_{qᵉ}
+exactly when q = 4 and 4 | e, or e = 4 and q ≢ 3 (mod 5). Question 6.3 is settled except for
+e = 4 with q = 2ˢ, s ≥ 33 and s ≢ 3 (mod 4).
 
-### Answers to Questions 6.1 and 6.3 of Fernando–Kousik on Hou's Polynomial g_{n,q}
-**November 2026**
+Status: preprint, not refereed. Question 6.3 is partly open. There is no Lean formalization.
 
-Determines when g_{n,q} permutes 𝔽_{qᵉ} for two digit patterns posed as open questions in
-arXiv:2606.01037. Question 6.1 is settled completely. Question 6.3 is settled except for some
-cases with e = 4 and q ≥ 2³³; collisions are certified by computer for all q ≤ 2³².
+[PDF](research/gnq-questions-6.1-6.3/paper/gnq-Q61-Q63.pdf) ·
+[LaTeX](research/gnq-questions-6.1-6.3/paper/gnq-Q61-Q63.tex) ·
+[Scripts and certificates](research/gnq-questions-6.1-6.3/scripts) ·
+[Cite](research/gnq-questions-6.1-6.3/CITATION.bib)
 
-📄 **[PDF](research/gnq-questions-6.1-6.3/paper/gnq-Q61-Q63.pdf)** ·
-🐍 **[Scripts & certificates](research/gnq-questions-6.1-6.3/scripts)** · 📁 **[Everything](research/gnq-questions-6.1-6.3)**
+## How the results were produced
 
----
+These results were produced with Anthropic's Claude. Claude generated the proofs, the
+verification scripts and the Lean code. TODO(Andrei): one sentence on your own role, e.g. which
+problems you chose, how you directed the work, and what you checked yourself.
 
-## Papers
+Both manuscripts are preprints and have not been refereed. Treat them as research data, not
+established results. Corrections are welcome (see [Reporting errors](#reporting-errors)).
 
-### A Probabilistic Analysis and Optimization of a Casino Game  
-**December 2024**
+## Verification
 
-A rigorous construction and optimization of a casino game using probability theory and
-measure theory. The paper derives the full probability distribution of outcomes, designs
-payout functions under profitability constraints, and validates results using experimental
-data.
+| Result | Computational check | Lean status | Human review |
+|---|---|---|---|
+| 001-a | Exact parametric enumeration (`families.py`). Chain check of all isolated points, plus brute force for max E ≤ 80 (`check_points.py`). FLINT check of the cubing lemma against actual minimal polynomials, and prime certificates (`verify_flint.py`). Composite certificates and a global check for odd m ≤ 1200 (`verify_composite.py`). | Partial. Formalized: the weight and lifting lemmas, the cubing transform (`minpoly_cube`), the `chain` theorem that feeds the computer search, and the even-order case table (`even_case`). No `sorry`, `admit` or `axiom` in the source. Not formalized: the parametric enumeration, the FLINT factorization certificates, the order computations, and the statement of the main theorem as a whole. See [`lean/formalization.yaml`](lean/formalization.yaml). | Not refereed. TODO(Andrei): what you checked yourself. |
+| 002-a | The simplified forms of g_{n,q} against the recurrence (`check_forms.py`). The reduced criterion against brute force on 7 pairs (q, e) (`reduced.py`). Scans of the criterion for e = 4 (s ≤ 12), e = 8 (s ≤ 6), e = 12 (s ≤ 3) and q = 4 (e ≤ 24) (`scan.py`). The q = 4 identities (`verify_q4.py`). The e = 4 power-map form (`mono.py`). Collision certificates: for every 4 ≤ s ≤ 32 with s ≢ 3 (mod 4), a pair x ≠ x′ in 𝔽_{q⁴} with g(x) = g(x′), re-checkable with `cert.py` (`certificates_s4-22.json`, `certificates_s24-32.json`). | None. | Not refereed. TODO(Andrei): what you checked yourself. |
 
-📄 **PDF:**  
-[View Paper](https://drive.google.com/file/d/1cPGfRk81VbgMqA9IY-P35wUPkAmbhcNN/view)
+Each folder's `scripts/README.md` maps every script to the claim it checks.
 
----
+## Versions and citations
 
-### Analysis of Spousal Homicide Rates in Ontario and Quebec  
-**September 2024**
+Revisions are posted as new versions (`v1`, `v2`, …). The files in a manuscript's `paper/`
+folder are always the current version. When a revision is posted, the earlier files are kept in
+`paper/v1/`, `paper/v2/`, …, so existing links keep working and old versions stay in the repo.
+Every release, revision and confirmed erratum is logged in [`history.md`](history.md). Each
+manuscript folder has a `CITATION.bib`.
 
-A comparative statistical analysis of spousal homicide rates in Ontario and Quebec using
-Statistics Canada data (1997–2023). Includes numerical summaries, box plots, histograms,
-time series analysis, and normality testing.
+## Reporting errors
 
-📄 **PDF:**  
-[View Paper](https://drive.google.com/file/d/1hy1-lhwrc2M4Mf8eSLih1UU2zcF4wECZ/view)
+Open a GitHub issue with the
+[Erratum template](https://github.com/andreicezar21/My-Papers/issues/new?template=erratum.md).
+It asks for the manuscript, the location (section or line), the claimed error and, if you have
+one, a suggested fix. Confirmed errata are logged in [`history.md`](history.md) and fixed in a
+new version.
 
----
+## License
 
-### Investigation of Correlation Between Spousal Homicide Rates and Divorce Rates  
-**November 2024**
-
-An investigation into the relationship between divorce rates and spousal homicide rates
-in Ontario. The paper performs correlation analysis, linear regression, residual analysis,
-and examines the impact of outliers on model strength.
-
-📄 **PDF:**  
-[View Paper](https://drive.google.com/file/d/1-CsP7m1QJCxAdWg44IFM2B2lVrZFeZBT/view)
-
----
+Papers and text are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code, meaning the scripts and the Lean projects, is licensed under MIT. See [`LICENSE`](LICENSE)
+for the details.
