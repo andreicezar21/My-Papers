@@ -28,5 +28,11 @@
   sorry_check: >-
     grep -rnE '\bsorry\b|\badmit\b|^\s*axiom\b|native_decide|implemented_by|@\[extern'
     over SparseF2.lean and SparseF2/*.lean found no matches (2026-11-28).
-  builds: pending                       # set from the CI run of .github/workflows/lean.yml
+  builds: false
+  build_check: >-
+    CI run of .github/workflows/lean.yml on 2026-11-28, branch restructure-archive, commit 1fc71c4:
+    https://github.com/andreicezar21/My-Papers/actions/runs/46190375734
+    First error (from leanprover/lean-action): "No lake-manifest.json found. Run lake update to
+    generate manifest". The project has no committed lake-manifest.json, so the build did not
+    start; this says nothing yet about whether the Lean proofs compile.
   author_of_lean: Claude (Anthropic)
